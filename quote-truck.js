@@ -1,4 +1,5 @@
 /* Truck drives by and hauls off a pile of junk when someone taps a free quote button.
+   On the 404 page it hauls off the numbers 4-0-4 once, when the page opens.
    Never blocks the page: the form scrolls or loads underneath while it plays. */
 (function () {
   var KEY = 'jitt-truck', busy = false, img = new Image();
@@ -15,6 +16,9 @@
     [15, 17, 7, 15, svg(80, 90, '<g ' + S + '><path d="M40 24C10 30 4 62 10 78q4 8 30 8t30-8c6-16 0-48-30-54z" fill="#3b4252"/><path d="M28 6l12 16L54 6q-4 12-10 20h-8Q32 18 28 6z" fill="#ffda00"/><path d="M24 50q-4 10-2 20" fill="none" stroke="#7b8496"/></g>')],
     [11, 20, 24, 13, svg(60, 110, '<g ' + S + '><path d="M30 46v46" stroke-width="7"/><path d="M14 98q0-8 16-8t16 8v6H14z" fill="#b98b2f"/><path d="M18 6h24l14 40H4z" fill="#f4e3b8"/></g>')]
   ];
+  function digit(n, x) { return [19, 25, x, 0, svg(76, 100, '<text x="38" y="92" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-size="122" fill="#ffda00" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round">' + n + '</text>')]; }
+  var lost = document.body.hasAttribute('data-lost');
+  if (lost) JUNK = [digit(4, 26), digit(0, 6), digit(4, -14)];
   var WHEEL = svg(200, 200, '<circle cx="100" cy="100" r="94" fill="#2b2622" stroke="#111" stroke-width="8"/><circle cx="100" cy="100" r="80" fill="none" stroke="#4a4038" stroke-width="7" stroke-dasharray="16 9"/><circle cx="100" cy="100" r="58" fill="#8d9197" stroke="#111" stroke-width="6"/><g stroke="#e4e6e9" stroke-width="13" stroke-linecap="round"><path d="M100 52v96M52 100h96M66 66l68 68M134 66l-68 68"/></g><circle cx="100" cy="100" r="15" fill="#f3f4f6" stroke="#111" stroke-width="4"/>');
 
   function el(css, html) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;' + css; if (html) d.innerHTML = html; return d; }
@@ -73,5 +77,5 @@
     else { try { sessionStorage.setItem(KEY, '1'); } catch (x) {} }
   });
   try { if (document.getElementById('quote') && sessionStorage.getItem(KEY)) { sessionStorage.removeItem(KEY); play(); } } catch (x) {}
-  if (!calm.matches) addEventListener('load', function () { setTimeout(load, 1200); });
+  if (!calm.matches) addEventListener('load', function () { setTimeout(lost ? play : load, lost ? 700 : 1200); });
 })();
